@@ -42,7 +42,7 @@ You can also set:
 to your request
 - a specific indicative `Content-Type` for your blob by adding (for example) a `X-QueueServer-ContentType: image/png` header
 
-### GET `/queue_server/{namespace}/elements{queue}[?timeout=60]`
+### GET `/queue_server/{namespace}/elements/{queue}[?timeout=60]`
 
 This service pulls an existing element at the head of the given `queue` in the given `namespace`.
 The element is the (raw) body of the POST request used to add it.
