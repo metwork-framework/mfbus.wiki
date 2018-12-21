@@ -27,7 +27,7 @@ default and a maximum value in global configuration.
 
 ## API
 
-### POST `/queue_server/{namespace}/elements/{queue}`
+### POST `/queue_server/{namespace}/elements/{queue}`
 
 This service push a new element at the end of given `queue` in the given `namespace`.
 The element is the (raw) body of your POST request.
