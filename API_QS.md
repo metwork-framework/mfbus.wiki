@@ -58,7 +58,7 @@ If the queue is empty:
 
 This service returns statistics about this queue (number of elements...)
 
-### HEAD `/queue_server/{namespace}
+### HEAD `/queue_server/{namespace}`
 
 This service returns statistics about the namespace (list of queues ?)
 
