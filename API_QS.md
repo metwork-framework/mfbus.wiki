@@ -54,5 +54,11 @@ If the queue is empty:
 - if `timeout=0` (default), the service reply with `HTTP/204 No Content`
 - if `timeout>0`, the service blocks until an element is available on the queue `HTTP/200 OK` or until the timeout `HTTP/204 No Content`
 
+### HEAD `/queue_server/{namespace}/elements/{queue}`
 
+This service returns statistics about this queue (number of elements...)
+
+### HEAD `/queue_server/{namespace}
+
+This service returns statistics about the namespace (list of queues ?)
 
