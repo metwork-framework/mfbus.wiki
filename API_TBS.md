@@ -9,7 +9,7 @@ a storage service because all objects have a lifetime and could be automatically
 
 ### namespace
 
-A `namespace` is just a kind of bucket for yours blobs. It's a plain string (length < 64 characters).
+A `namespace` is just a kind of bucket for yours blobs and corresponding queues. It's a plain string (length < 64 characters).
 Allowed characters are alphanumeric ones `[0-9a-zA-Z]`, `.` (dot), `_` (underscore) and '-' (hyphen).
 
 ### blob
@@ -22,6 +22,8 @@ known your `blob_uid` to retrieve it. There is no other way (no search service..
 
 You can provide an indicative (media type)[https://en.wikipedia.org/wiki/Media_type] to your blob. It
 will be returned as a `HTTP Content-Type header` during retrieval.
+
+You can specify a queue name (see API_QS) where a message will be pushed containing the blob_id, and any custom meta-data you added in the header.
 
 ### lifetime
 
@@ -71,6 +73,12 @@ You can also set:
 - a specific lifetime for your blob by adding (for example) a `X-TmpBlobStore-Lifetime: 60` header
 to your request
 - a specific indicative `Content-Type` for your blob by adding (for example) a `X-TmpBlobStore-ContentType: image/png` header
+- a queue name in the same namespace where a message will be pushed (for example): `X-Message-Queue: xxxx`
+The message will contains at least the url of the blob, along  with some server information (creation date, size ...)
+- any key/value pair that you want to communicate to the receiver, that will be put into the message:
+X-Custom-Data: key=value
+
+see [API_QS](https://github.com/metwork-framework/mfbus/wiki/API_QS) for information on how to retrieve the message.
 
 ## GET `/tmp_blob_store/{namespace}/blobs/{blob_uid}[?delete=1]`
 
