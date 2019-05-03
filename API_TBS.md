@@ -73,10 +73,10 @@ You can also set:
 - a specific lifetime for your blob by adding (for example) a `X-TmpBlobStore-Lifetime: 60` header
 to your request
 - a specific indicative `Content-Type` for your blob by adding (for example) a `X-TmpBlobStore-ContentType: image/png` header
-- a queue name in the same namespace where a message will be pushed (for example): `X-Message-Queue: xxxx`
+- a queue name in the same namespace where a message will be pushed (for example): `X-QueueServer-Qname: xxxx`
 The message will contains at least the url of the blob, along  with some server information (creation date, size ...)
 - any key/value pair that you want to communicate to the receiver, that will be put into the message:
-X-Custom-Data: key=value
+X-CustomBlob-Data: key=value
 
 see [API_QS](https://github.com/metwork-framework/mfbus/wiki/API_QS) for information on how to retrieve the message.
 
@@ -86,9 +86,12 @@ Get the given blob (the body posted with the previous `POST` request) or HTTP/40
 
 If `delete=1`, the blob is deleted just after the read. So, with this parameter, this is a "single use request".
 
+_Note_ with this method, you get only the blob data, not the meta-data that are associated in the message queue. Thus it can potentially cause inconsistency if there is still  a message in a queue concerning this blob. 
+
 ## DELETE `/tmp_blob_store/{namespace}/blobs/{blob_uid}`
 
 Delete the given blob or HTTP/404.
+(see note above)
 
 ## POST `/tmp_blob_store/{namespace}/blobs/{blob_uid}/clone`
 
@@ -97,8 +100,10 @@ Do a clone of the given `blob_uid`.
 The request body is ignored but you can override headers:
 
 - `X-TmpBlobStore-Lifetime`
-- `X-TmpBlobStore-ContentType`
+- `X-QueueServer-Qname`
+- `X-CustomBlob-Data`
 
 See `POST /tmp_blob_store/{namespace}/blobs` API for more details.
 
+_note_: The data is effectively deleted when the last clone is deleted.
 
