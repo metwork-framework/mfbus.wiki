@@ -1,8 +1,10 @@
-# This a place to collaborate on Queue Server API for mfbus
+# This is a place to collaborate on Queue Server API for mfbus
 
 mfbus module contains a "queue server".
 
 With this service, you can push and pull queues through a REST api. It's not a storage service because all objects have a lifetime and could be automatically cleaned.
+
+In the case where a message is associated with a Blob ( see [API_TBS](https://github.com/metwork-framework/mfbus/wiki/API_TBS)) the message and the blob are deleted at the same time (_to be defined_).
 
 ## Concepts
 
@@ -19,6 +21,10 @@ Allowed characters are alphanumeric ones `[0-9a-zA-Z]`, `.` (dot), `_` (undersco
 ### element
 
 You can see `element` as a little (< 100 KB) binary file. It can be a text file, an image, a JSON or anything else. The service does not make any assumptions about the content of your elements. They are never altered.
+
+### message
+
+A message is automatically created by the server, when you post on the TBS API. IT contains the url of the Blob and the meta-data associated in the header of the post request. It is different from an element in that it does not contains data, but only mete-data about a Blob.
 
 ### lifetime
 
@@ -62,3 +68,13 @@ This service returns statistics about this queue (number of elements...)
 
 This service returns statistics about the namespace (list of queues ?)
 
+### GET `/queue_server/{namespace}/messages/{queue}[?timeout=60]`
+
+The header contains the meta-data associated with the Blob, the body is the Blob itself.
+The message is poped from the queue and the Blob is automatically deleted.
+The timeout option is the same as with elements.
+
+### HEAD `/queue_server/{namespace}/messages/{queue}
+
+Retrieve a message from the queue, but doesn't have data associated. The Blob is not deleted.
+(useful for cloning a Blob to multiple clients see [API_TBS](https://github.com/metwork-framework/mfbus/wiki/API_TBS))
