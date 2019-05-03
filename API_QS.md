@@ -65,6 +65,9 @@ If the queue is empty:
 Pop a element header from the queue, but doesn't have data associated. The data associated is still accessible with its Blob_Id.
 (useful for cloning a Blob to multiple clients see [API_TBS](https://github.com/metwork-framework/mfbus/wiki/API_TBS))
 
+### PUT `/queue_server/{namespace}/elements/{queue}`
+Push an element in the queue without data. The body is ignored.
+If the header contains a reference to an existing blob (for example X-BlobStorage_Id), the data will be sent back to the reader on the GET request.
 
 ### HEAD `/queue_server/{namespace}/elements/{queue}/stats`
 
