@@ -18,12 +18,10 @@ You can see `blob` as a binary file. It can be a text file, an image or anything
 does not make any assumptions about the content of your blobs. They are never altered.
 
 When you submit your blob to the service, you will get a blob unique id (`blob_uid`). You have to
-known your `blob_uid` to retrieve it. There is no other way (no search service...).
+know your `blob_uid` to retrieve it. There is no other way (no search service...).
 
 You can provide an indicative (media type)[https://en.wikipedia.org/wiki/Media_type] to your blob. It
 will be returned as a `HTTP Content-Type header` during retrieval.
-
-You can specify a queue name (see API_QS) where a message will be pushed containing the blob_id, and any custom meta-data you added in the header.
 
 ### lifetime
 
@@ -73,20 +71,14 @@ You can also set:
 - a specific lifetime for your blob by adding (for example) a `X-TmpBlobStore-Lifetime: 60` header
 to your request
 - a specific indicative `Content-Type` for your blob by adding (for example) a `X-TmpBlobStore-ContentType: image/png` header
-- a queue name in the same namespace where a message will be pushed (for example): `X-QueueServer-Qname: xxxx`
-The message will contains at least the url of the blob, along  with some server information (creation date, size ...)
-- any key/value pair that you want to communicate to the receiver, that will be put into the message:
+- any key/value pair that you want to communicate to the receiver, that will be sent back when he get the blob:
 X-CustomBlob-Data: key=value
-
-see [API_QS](https://github.com/metwork-framework/mfbus/wiki/API_QS) for information on how to retrieve the message.
 
 ## GET `/tmp_blob_store/{namespace}/blobs/{blob_uid}[?delete=1]`
 
 Get the given blob (the body posted with the previous `POST` request) or HTTP/404.
 
 If `delete=1`, the blob is deleted just after the read. So, with this parameter, this is a "single use request".
-
-_Note_ with this method, you get only the blob data, not the meta-data that are associated in the message queue. Thus it can potentially cause inconsistency if there is still  a message in a queue concerning this blob. 
 
 ## DELETE `/tmp_blob_store/{namespace}/blobs/{blob_uid}`
 
@@ -100,7 +92,6 @@ Do a clone of the given `blob_uid`.
 The request body is ignored but you can override headers:
 
 - `X-TmpBlobStore-Lifetime`
-- `X-QueueServer-Qname`
 - `X-CustomBlob-Data`
 
 See `POST /tmp_blob_store/{namespace}/blobs` API for more details.
