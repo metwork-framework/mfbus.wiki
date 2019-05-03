@@ -60,11 +60,11 @@ If the queue is empty:
 - if `timeout=0` (default), the service reply with `HTTP/204 No Content`
 - if `timeout>0`, the service blocks until an element is available on the queue `HTTP/200 OK` or until the timeout `HTTP/204 No Content`
 
-### HEAD `/queue_server/{namespace}/elements/{queue}`
+### HEAD `/queue_server/{namespace}/elements/{queue}/stats`
 
 This service returns statistics about this queue (number of elements...)
 
-### HEAD `/queue_server/{namespace}`
+### HEAD `/queue_server/{namespace}/stats`
 
 This service returns statistics about the namespace (list of queues ?)
 
@@ -74,7 +74,11 @@ The header contains the meta-data associated with the Blob, the body is the Blob
 The message is poped from the queue and the Blob is automatically deleted.
 The timeout option is the same as with elements.
 
-### HEAD `/queue_server/{namespace}/messages/{queue}
+### HEAD `/queue_server/{namespace}/messages/{queue}`
 
 Retrieve a message from the queue, but doesn't have data associated. The Blob is not deleted.
 (useful for cloning a Blob to multiple clients see [API_TBS](https://github.com/metwork-framework/mfbus/wiki/API_TBS))
+
+### HEAD `/queue_server/{namespace}/messages/{queue}/stats`
+
+This service returns statistics about this queue (number of elements...)
