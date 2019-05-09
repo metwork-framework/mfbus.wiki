@@ -4,6 +4,9 @@ mfbus module contains a "queue server".
 
 With this service, you can push and pull queues through a REST api. It's not a storage service because all objects have a lifetime and could be automatically cleaned.
 
+Meta-data can be associated with the data, that will be retrieved when you get the file.
+
+To retrieve a data from this service, you need to know the namespace name and the Blob Id.P
 
 ## Concepts
 
@@ -28,12 +31,17 @@ If the size of the element is small (<100kb), it can be stored in memory. If it 
 All elements have a lifetime (in seconds). The lifetime can be specific to each element even there is a
 default and a maximum value in global configuration.
 
+### meta-data
+Any key/value pair that will be sent in the header of the post/put/get:
+X-Custom-Data: key=value
+
 ## API
 
 ### POST `/queue_server/{namespace}/elements/{queue}`
 
 This service push a new element at the end of given `queue` in the given `namespace`.
 The element is the (raw) body of your POST request.
+A  X-BlobStorage_Id header is automatically added to the element that represents the id of the data stored in the blob storage.
 
 Note: `namespace` and `queue` are created automatically.
 
@@ -62,7 +70,7 @@ If the queue is empty:
 
 ### HEAD `/queue_server/{namespace}/elements/{queue}
 
-Pop a element header from the queue, but doesn't have data associated. The data associated is still accessible with its Blob_Id.
+Pop an element header from the queue, but doesn't have data associated. The data associated is still accessible with its Blob_Id.
 (useful for cloning a Blob to multiple clients see [API_TBS](https://github.com/metwork-framework/mfbus/wiki/API_TBS))
 
 ### PUT `/queue_server/{namespace}/elements/{queue}`
