@@ -7,7 +7,7 @@ a storage service because all objects have a lifetime and could be automatically
 
 Meta-data can be associated with the data, that will be retrieved when you get the file.
 
-To retrieve a data from this service, you only need to know the queue namespace and queue names.
+To retrieve a data from this service, you only need to know the namespace and queue names.
 
 ## Concepts
 
