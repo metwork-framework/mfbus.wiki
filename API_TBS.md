@@ -2,8 +2,12 @@
 
 mfbus module contains a "Temporary [blob](https://en.wikipedia.org/wiki/Binary_large_object) server".
 
-With this service, you can store et retrieve various files of any type through a REST api. It's not
+With this service, you can store and retrieve various files of any type through a REST api. It's not
 a storage service because all objects have a lifetime and could be automatically cleaned.
+
+Meta-data can be associated with the data, that will be retrieved when you get the file.
+
+To retrieve a data from this service, you only need to know the queue namespace and queue names.
 
 ## Concepts
 
@@ -27,6 +31,10 @@ will be returned as a `HTTP Content-Type header` during retrieval.
 
 All blobs have a lifetime (in seconds). The lifetime can be specific to each blob event there is a
 default and a maximum value in global configuration.
+
+### meta-data
+Any key/value pair that will be sent in the header of the post/put/get:
+X-Custom-Data: key=value
 
 ## API
 
@@ -79,15 +87,17 @@ X-CustomBlob-Data: key=value
 Get the given blob (the body posted with the previous `POST` request) or HTTP/404.
 
 If `delete=1`, the blob is deleted just after the read. So, with this parameter, this is a "single use request".
+You get the meta-datas associated in the header.
 
 ## DELETE `/tmp_blob_store/{namespace}/blobs/{blob_uid}`
 
 Delete the given blob or HTTP/404.
 (see note above)
 
-## POST `/tmp_blob_store/{namespace}/blobs/{blob_uid}/clone`
+## POST`/tmp_blob_store/{namespace}/blobs/{blob_uid}/clone`
 
 Do a clone of the given `blob_uid`.
+Note: The PUT verb could be used because it does not create new data, but only new metat-data. 
 
 The request body is ignored but you can override headers:
 
