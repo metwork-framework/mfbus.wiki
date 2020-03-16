@@ -6,7 +6,7 @@ With this service, you can push and pull queues through a REST api.
 
 All posted messages have a limited (but modificable) lifetime.
 
-Metadata
+Metadata:
 * Metadata can be associated with the posted message during POST operations.
 * GET operations give access to both data and Metadata.
 
