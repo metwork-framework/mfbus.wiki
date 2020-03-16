@@ -4,11 +4,11 @@ mfbus module provides a "queue server".
 
 With this service, you can push and pull queues through a REST api.
 
-All posted messages have a limited (but modificable lifetime.
+All posted messages have a limited (but modificable) lifetime.
 
-Meta-data can be associated with the posted message during POST operations.
-
-GET operations give access to both data and Meta-data.
+Metadata
+* Metadata can be associated with the posted message during POST operations.
+* GET operations give access to both data and Metadata.
 
 To retrieve data from this service, you need to know the namespace name and a queue name.
 
