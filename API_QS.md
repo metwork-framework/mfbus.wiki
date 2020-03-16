@@ -1,12 +1,16 @@
 # This is a place to collaborate on Queue Server API for mfbus
 
-mfbus module contains a "queue server".
+mfbus module provides a "queue server".
 
-With this service, you can push and pull queues through a REST api. It's not a storage service because all objects have a lifetime and could be automatically cleaned.
+With this service, you can push and pull queues through a REST api.
 
-Meta-data can be associated with the data, that will be retrieved when you get the file.
+All posted messages have a limited (but modificable lifetime.
 
-To retrieve a data from this service, you need to know the namespace name and the Blob Id.P
+Meta-data can be associated with the posted message during POST operations.
+
+GET operations give access to both data and Meta-data.
+
+To retrieve data from this service, you need to know the namespace name and a queue name.
 
 ## Concepts
 
